@@ -15,7 +15,25 @@ public double getAveragePrice(){
 }
 
 public void processTick( double price){
-
+    if(totalTicks==0){
+        currentPrice=price;
+        tickChange=0;
+        lowestPrice=price;
+        highestPrice=price;
+        priceSum+=price;
+        totalTicks++;
+    }else{
+        tickChange=price-currentPrice;
+        currentPrice=price;
+        if(price<lowestPrice){
+            lowestPrice=price;
+        }
+        if(price>highestPrice){
+            highestPrice=price;
+        }
+        priceSum+=price;
+        totalTicks++;
+    }
 }
 
 
