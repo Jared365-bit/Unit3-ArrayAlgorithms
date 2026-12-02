@@ -30,7 +30,7 @@ public class PriceFeed {
     private double lastPrice;
     private boolean first;
 
-    private Random random;
+    private Random random; 
     private int linesLeft;
 
     public PriceFeed(String symbol) {

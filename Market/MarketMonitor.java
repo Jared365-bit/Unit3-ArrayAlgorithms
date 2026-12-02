@@ -39,30 +39,24 @@ public class MarketMonitor {
         return priceSum / totalTicks;
     }
 
-    public void processTick(String line) {
-        // the line looks like "228.62 +0.12": PRICE, a space, TICK_CHANGE
-        int space = line.indexOf(" ");
-        double price = Double.parseDouble(line.substring(0, space));
-        double change = Double.parseDouble(line.substring(space + 1));
-
+    public void processTick(double price) {
         if (totalTicks == 0) {
-            currentPrice = price;
-            tickChange = change;
+            tickChange = 0;
             lowestPrice = price;
             highestPrice = price;
-            priceSum += price;
-            totalTicks++;
         } else {
-            tickChange = change;
-            currentPrice = price;
+            tickChange = price - currentPrice;
             if (price < lowestPrice) {
                 lowestPrice = price;
-            } else if (price > highestPrice) {
+            }
+            if (price > highestPrice) {
                 highestPrice = price;
             }
-            priceSum += price;
-            totalTicks++;
         }
+        currentPrice = price;
+        totalTicks++;
+        priceSum += price;
+        
     }
 
     public String toString() {
