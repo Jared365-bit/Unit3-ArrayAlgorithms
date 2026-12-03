@@ -8,7 +8,7 @@ public class MarketRunner {
                 double price = feed.fetchPrice();
                 market.processTick(price);
                 System.out.println(market);
-                Thread.sleep(50000);
+                Thread.sleep(5);
                 count++;
 
             }
