@@ -126,4 +126,18 @@ public class PriceFeed {
         in.close();
         return data;
     }
+        
+        // Run this file by itself to watch the live stream through MarketMonitor's dashboard format.
+    public static void main(String[] args) throws Exception
+    {
+        PriceFeed feed = new PriceFeed("NVDA");
+        MarketMonitor monitor = new MarketMonitor();
+        String line = feed.readLine();
+        while (line != null)
+        {
+            monitor.processTick(Double.parseDouble(line.split(" ")[0]));
+            System.out.println(monitor);
+            line = feed.readLine();
+        }
+    }
 }
